@@ -128,7 +128,9 @@
   .strip .n{font-size:11px;color:var(--faint);margin-top:2px}
   /* мобилка: 3 колонки не вмещают суммы с копейками — раскладываем в столбец,
      значение прижато вправо, подпись — на своей строке. Клип любой длины исключён. */
+  .bigm{display:none}
   @media(max-width:680px){
+    .bigd{display:none}.bigm{display:inline}
     .strip{grid-template-columns:1fr}
     .strip .cell{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;padding:13px 16px}
     .strip .k{order:1}
@@ -228,7 +230,7 @@
 
   <div id="drop">
     <label for="file" class="pick">
-      <div class="big">Перетащи сюда PDF-выписку</div>
+      <div class="big"><span class="bigd">Перетащи сюда PDF-выписку</span><span class="bigm">Нажми, чтобы выбрать PDF-выписку</span></div>
       <div class="sub">Поддержаны Сбербанк (дебет/кредит), Альфа-Банк, ВТБ и Т-Банк. Формат можно выбрать ниже или оставить авто. Автономная сборка: библиотеки внутри файла, ни одного обращения в интернет. Работает с выключенной сетью.</div>
       <div class="tag">или нажми, чтобы выбрать файл</div>
     </label>
